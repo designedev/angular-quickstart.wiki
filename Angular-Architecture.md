@@ -103,3 +103,7 @@ import { BrowserModule } from '@angular/platform-browser';
 ```
 imports:      [ BrowserModule ],
 ```
+
+이런 방식으로, 앵귤러와 자바스크립트 모듈시스템을 모두 사용할 수 있습니다.
+둘 다 import 라는 동일한 구문을 사용하기 때문에 쉽게 햇갈릴 수 있습니다. 시간과 경험이 해결해 줄 것입니다..
+[앵귤러 모듈 페이지에서 더 자세히 알아보세요](https://angular.io/docs/ts/latest/guide/ngmodule.html)
