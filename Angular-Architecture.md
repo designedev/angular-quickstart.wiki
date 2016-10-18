@@ -84,3 +84,22 @@ export class AppModule { }
 이것들은 서로 다르면서 상호 보완관계에 있는 모듈 시스템입니다. 개발하려는는 앱에 둘 다 사용해보세요.
 
 ### Angular libraries
+![](https://angular.io/resources/images/devguide/architecture/library-module.png)
+앵귤러는 자바스크립트 모듈들의 컬렉션처럼 제공합니다. 일종의 라이브러리 모듈처럼 생각할 수 있겠습니다.
+각각의 앵귤러 라이브러리는 @angular 접두어로 시작하는 이름을 갖습니다.
+npm을 이용해 설치하고, import 구문을 사용해 이것들을 부분별로 사용할 수 있습니다.
+
+예를 들어, 앵귤러의 Component decorator 를 @angular/core 라이브러리에서 사용한다고 가정하면 다음과 같습니다.
+```
+import { Component } from '@angular/core';
+
+```
+자바스크립트의 import 구문을 사용해 앵귤러 라이브러리에서 앵귤러 모듈을 가져올 수도 있습니다.
+```
+import { BrowserModule } from '@angular/platform-browser';
+
+```
+위에서 작성한 root module 코드에서, 앱 모듈은 BrowserModule 내부의 요소가 필요합니다. 여기에 접근하기 위해 아래와 같이 @NgModule의 import 를 사용합니다.
+```
+imports:      [ BrowserModule ],
+```
