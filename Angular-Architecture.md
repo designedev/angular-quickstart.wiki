@@ -41,3 +41,28 @@ NgModule는 단일 메타 데이터 개체 -모듈을 설명하는 속성들- �
 * imports - 이 모듈에 선언된 구성 요소 템플릿이 필요한 다른 모듈이 있는 모듈입니다.
 * providers - 이 모듈은 서비스의 글로벌 컬렉션에 기여하는 서비스를 제공합니다. 즉, 앱의 모든 부분에서 액세스 할 수 있습니다.
 * bootstrap - 다른 모든 앱 뷰를 호스팅 하는 최상위 구성 요소인 메인 응용 프로그램 뷰입니다. 루트 모듈만 이 부트/트렁크 속성을 설정해야 합니다.
+
+아래의 코드를 봅시다.
+```
+import { NgModule }      from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+@NgModule({
+  imports:      [ BrowserModule ],
+  providers:    [ Logger ],
+  declarations: [ AppComponent ],
+  exports:      [ AppComponent ],
+  bootstrap:    [ AppComponent ]
+})
+export class AppModule { }
+```
+- AppComponent 를 export 한 부분은 단순히 방법을 설명하기 위해 존재합니다. 이 예제에서 실제로 필요한 코드는 아닙니다.
+- 어떠한 컴포넌트도 루트 모듈을 import할 필요가 없기 때문에, 루트 모듈이 export될 필요가 없습니다.
+
+루트 모듈을 부트스트래핑해서 앱을 구동합니다. 개발중에는, 아래와 같이 main.ts파일 내의 AppModule을 사용합니다.
+```
+import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { AppModule } from './app.module';
+
+platformBrowserDynamic().bootstrapModule(AppModule);
+```
+
