@@ -32,7 +32,7 @@ Angular module은 빅 딜입니다(?). 여기에서는 모듈에 대해 설명�
 
 작은 앱에서는 루트 모듈이 유일한 모듈일 수 있지만, 대부분의 앱들은 여러가지 세부 모듈을 포함하고 있습니다.
 
-모든 앵귤러 모듈(root module이던 아니던)은 ngModule decorator 를 가지게 됩니다.
+모든 앵귤러 모듈(root module이든 아니든)은 ngModule decorator 를 가지게 됩니다.
 
 NgModule는 단일 메타 데이터 개체 -모듈을 설명하는 속성들- 를 가지는 decorator function 입니다. 중요한 속성들이 몇개 있는데, 다음과 같습니다.
 
