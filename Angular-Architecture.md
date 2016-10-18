@@ -66,9 +66,21 @@ import { AppModule } from './app.module';
 platformBrowserDynamic().bootstrapModule(AppModule);
 ```
 
-#앵귤러 모듈 VS 자바스크립트 모듈
+### 앵귤러 모듈 VS 자바스크립트 모듈
 앵귤러 모듈(@NgModule로 decorated된 클래스) 는 앵귤러의 기본 특징입니다.
 자바스크립트 역시 자바스크립트 오브젝트 컬렉션을 관리하기 위한 자체적인 모듈 시스템을 갖고 있습니다만, 앵귤러 모듈과는 완전히 다르고 관계도 없습니다.
 
 자바스크립트에서는, 각각의 파일은 모듈이고 파일(모듈) 내에 정의된 모든 오브젝트는 그 모듈에 종속됩니다.
 이 모듈은 export 키워드를 사용하여 일부 개체를 공개할 수 있도록 몇몇 오브젝트를 공용으로 선언합니다. 다른 자바스크립트 모듈들은 공용 오브젝트에서 다른 모듈에 접근하기 위해 import 구문을 사용합니다.
+
+```
+import { NgModule }     from '@angular/core';
+import { AppComponent } from './app.component';
+```
+```
+export class AppModule { }
+```
+[웹에서의 자바스크립트 모듈 시스템에 대해 더 알고싶다면 여기로](http://exploringjs.com/es6/ch_modules.html)
+이것들은 서로 다르면서 상호 보완관계에 있는 모듈 시스템입니다. 개발하려는는 앱에 둘 다 사용해보세요.
+
+### Angular libraries
