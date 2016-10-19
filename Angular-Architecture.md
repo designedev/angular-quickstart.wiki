@@ -140,5 +140,31 @@ export class HeroListComponent implements OnInit {
 
 #Templates
 
-블라블라
+![](https://angular.io/resources/images/devguide/architecture/template.png)
 
+템플릿을 이용해 컴포넌트의 뷰를 정의할 수 있습니다. 템플릿은 앵귤러가 어떻게 컴포넌트를 렌더링해야할지 알려주는 일종의 HTML 형태의 폼입니다.
+템플릿은 몇몇 차이점을 제외하면 전형적인 HTML과 비슷하게 보입니다. 아래의 HeroListComponent 템플릿을 봅시다.
+
+```
+<h2>Hero List</h2>
+<p><i>Pick a hero from the list</i></p>
+<ul>
+  <li *ngFor="let hero of heroes" (click)="selectHero(hero)">
+    {{hero.name}}
+  </li>
+</ul>
+<hero-detail *ngIf="selectedHero" [hero]="selectedHero"></hero-detail>
+```
+
+<h2>와 <p>와 같은 전형적인 HTML요소들이 있지만, 약간의 차이점이 있습니다. *ngFor, {{hero.name}}, (click), [hero], <hero-detail>와 같은 요소들인데요. 이것들은 앵귤러의 [template syntax](https://angular.io/docs/ts/latest/guide/template-syntax.html) 입니다.
+
+위 코드 중 맨 마지막 줄의 <hero-detail> 태그는 새로운 컴포넌트인 HeroDetailComponent를 나타내는 커스텀 엘리먼트입니다.
+
+HeroDetailComponent는 여러분이 보았던 HeroListComponent와는 다른 컴포넌트입니다.HeroDetailComponent(코드는 아직 없지만)는 HeroListComponent에서 보여준 목록 중 사용자가 선택한 특정 hero의 정보를 보여줍니다. 즉 HeroDetailComponent는 HeroListComponent의 자식 요소입니다.
+
+![](https://angular.io/resources/images/devguide/architecture/component-tree.png)
+
+<hero-detail> 이 기존 html사이에 이질감없이 녹아들어가있는지 확인해봅시다. 커스텀 컴포넌트는 동일한 레이아웃 내의 HTML과 원활하게 섞입니다.
+(심리스하게 포함될 수 있습니다)
+
+#Metadata
