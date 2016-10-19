@@ -83,6 +83,7 @@ export class AppModule { }
 
 ### Angular libraries
 ![](https://angular.io/resources/images/devguide/architecture/library-module.png)
+
 앵귤러는 자바스크립트 모듈들의 컬렉션처럼 제공합니다. 일종의 라이브러리 모듈처럼 생각할 수 있겠습니다.
 각각의 앵귤러 라이브러리는 @angular 접두어로 시작하는 이름을 갖습니다.
 npm을 이용해 설치하고, import 구문을 사용해 이것들을 부분별로 사용할 수 있습니다.
