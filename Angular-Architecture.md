@@ -232,4 +232,15 @@ export class HeroListComponent implements OnInit {
 <input [(ngModel)]="hero.name">
 ```
 
-two-way binding에서, 인풋 박스의 데이터 요소는 property binding처럼 표시됩니다. 사용자가 값을 변경하면 다시 컴포넌트로 이동하고, event binding 처럼동작해서 최종 값으로 변경합니다. 
+two-way binding에서, 인풋 박스의 데이터 요소는 property binding처럼 표시됩니다. 사용자가 값을 변경하면 다시 컴포넌트로 이동하고, event binding 처럼 동작해서 최종 값으로 변경합니다. 
+
+앵귤러는 어플리케이션 컴포넌트 트리의 루트부터 모든 자식 요소까지 자바스크립트 이벤트 사이클마다 한번씩 모든 데이터 바인딩을 수행합니다.
+![](https://angular.io/resources/images/devguide/architecture/component-databinding.png)
+
+데이터 바인딩은 템플릿과 거기에 종속된 컴포넌트 사이에서 중요한 역할을 수행합니다. 이는 부모와 자식 컴포넌트 사이에서도 역시 중요합니다.
+
+#Directives
+앵귤러 템플릿은 동적입니다. 앵귤러가 템플릿들을 렌더링할 때, "directive"들이 정한 방식에 따라 DOM으로 변환됩니다.
+
+directive는 directive metadata가 포함된 클래스입니다. 타입스크립트에서는, @Directive 데코레이터를 클래스에 추가해서 만들 수 있습니다.
+
