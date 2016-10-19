@@ -11,8 +11,7 @@ HTML템플릿을 사용하여 HTML템플릿을 작성하여 애플리케이션 �
 
 위 아키텍처 다이어그램은 Angular 응용 프로그램의 8개 주요 블록 블록을 나타냅니다.
 
-* Modules
-
+* 모듈
 * 컴포넌트
 * 템플릿
 * 메타데이터
@@ -23,7 +22,7 @@ HTML템플릿을 사용하여 HTML템플릿을 작성하여 애플리케이션 �
 
 그럼 배워봅시다.
 
-# 모듈
+# Modules
 앵귤러 앱은 모듈화되어 있고, Angular 는 Angular 모듈 혹은 ngModule이라는 자체적 모듈화 시스템이 있습니다.
 Angular module은 빅 딜입니다(?). 여기에서는 모듈에 대해 설명합니다. 더 자세한 내용은  [Angular modules](https://angular.io/docs/ts/latest/guide/ngmodule.html) 페이지에서 확인할 수 있습니다.
 
@@ -108,4 +107,37 @@ imports:      [ BrowserModule ],
 [앵귤러 모듈 페이지에서 더 자세히 알아보세요](https://angular.io/docs/ts/latest/guide/ngmodule.html)
 
 
-* Components
+# Components
+![](https://angular.io/resources/images/devguide/architecture/hero-component.png)
+컴포넌트는 뷰라고 불리는 화면의 부분들을 조작합니다. 예를들어, 다음과 같은 뷰는 컴포넌트에 의해 제어됩니다.
+- 네비게이션 링크를 포함하는 앱의 초기화면.
+- 어떤 요소들의 리스트
+- 어떤 요소의 수정화면
+
+클래스 안에서 컴포넌트의 동작 로직(뷰를 지원하는)을 정의할 수 있습니다. 클래스 인터페이스는 API 프로퍼티와 메소드를 통해 뷰와 상호작용합니다.
+
+예를 들어, 아래의 HeroListComponent는 서비스에서 사용하는 heroes 프로퍼티(hero의 배열을 리턴하는) 를 갖고 있습니다.
+HeroListComponent는  selectHero() 메소드도 갖고 있는데, 이는 사용자가 리스트에서 어떤 hero요소를 클릭했을때 selectedHero 값을 지정하는 역할을 합니다. 코드를 봅시다.
+
+```
+export class HeroListComponent implements OnInit {
+  heroes: Hero[];
+  selectedHero: Hero;
+
+  constructor(private service: HeroService) { }
+
+  ngOnInit() {
+    this.heroes = this.service.getHeroes();
+  }
+
+  selectHero(hero: Hero) { this.selectedHero = hero; }
+}
+```
+
+앵귤러는 사용자가 앱을 사용할 때 컴포넌트들을 만들고, 수정하며 제거합니다.앱은 lifecycle hooks을 통해 매 순간 특정한 동작을 취할 수 있습니다.
+아래에 설명할 ngOnInit()처럼 말이죠.
+
+#Templates
+
+블라블라
+
