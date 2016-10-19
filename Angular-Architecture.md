@@ -188,3 +188,42 @@ export class HeroListComponent implements OnInit {
 /* . . . */
 }
 ```
+
+@Component 데코레이터는, 바로 아래에 나오는 클래스를 컴포넌트 클래스로 인식합니다.
+
+@Component 데코레이터는 컴포넌트와 컴포넌트의 뷰를 표현하기 위해 몇가지 설정값을 필요로 합니다. 아래에 몇가지 설정 옵션을 나열해 보았습니다.
+
+- moduleId
+- selector
+- templateUrl
+- providers
+
+![](https://angular.io/resources/images/devguide/architecture/template-metadata-component.png)
+@Component 안에 있는 메타데이터는 앵귤러가 특정 컴포넌트에 대해 어디에서 구성요소를 찾아야 하는지 알려줍니다.
+템플릿, 메타데이터, 그리고 컴포넌트가 같이 뷰를 기술합니다.
+앵귤러 동작을 유도하기 위해, 비슷한 방식으로 다른 메타데이터 데코레이터를 적용합니다. @Injectable, @Input, @output들도 꽤 자주 사용되는 데코레이터입니다.
+
+구조적으로는(애매한 표현), 앵귤러가 무엇을 해야 할지 알 수 있도록 반드시 코드에 메타데이터를 포함시켜야 합니다.
+
+
+#Data binding
+프레임워크가 없다면, 데이터를 HTML에 집어넣거나, 사용자 응답을 받고 값을 업데이트하는 과정을 (개발자가) 직접 담당해야 합니다.
+경험이 풍부한 프로그래머들의 증언에 따르면, push/pull 로직을 직접 개발하는 것은 지루하고, 오류가 발생하기 쉬우며, 읽기 힘든(악몽같은) 작업입니다.
+
+![](https://angular.io/resources/images/devguide/architecture/databinding.png)
+앵귤러는 템플릿과 컴포넌트 사이를 조정하는 데이터 바인딩을 지원합니다. 템플릿 HTML에 바인딩 마크업을 추가함으로서 앵귤러에게 어떻게 양쪽을 연결하는지 알려주게 됩니다.
+
+위 다이어그램이 보여주듯, 네 가지 바인딩 문법이 있습니다. 각각의 폼은 방향성이 있습니다 ( DOM에서, DOM으로부터, 혹은 양쪽 방향으로 - 단방향 or 양방향 -)
+
+아래에 예로 보여드릴 HeroListComponent 템플릿에는 세 가지 폼이 있습니다.
+```
+<li>{{hero.name}}</li>
+<hero-detail [hero]="selectedHero"></hero-detail>
+<li (click)="selectHero(hero)"></li>
+```
+
+- {{hero.name}} interpolation 은 <li> 태그 안에서 컴포넌트의 hero.name 요소를 보여줍니다.
+- [hero] property binding 은 HeroListComponent의 selectedHero 값을 자식 요소인 HeroDetailComponent 의 hero 요소로 전달합니다.
+- (click) event binding 은 사용자가 hero.name 을 클릭할 때 컴포넌트의 selectHero method를 호출합니다.
+
+**Two-way data binding** 은
