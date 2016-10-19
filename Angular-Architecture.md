@@ -168,3 +168,23 @@ HeroDetailComponent는 여러분이 보았던 HeroListComponent와는 다른 컴
 (심리스하게 포함될 수 있습니다)
 
 #Metadata
+
+메타데이터는 앵귤러로 하여금 어떻게 클래스를 처리해야 하는지 알려줍니다. 위의 HeroListComponent를 다시 봅시다. 그냥 클래스입니다. 이것이 어떤 프레임워크라는 단서도 없고, "Angular"도 찾아볼 수 없습니다.
+
+실제로, HeroListComponent는 단지 클래스일 뿐입니다. 앵귤러에게 이야기해주기 전까지는 컴포넌트도 아닙니다.
+
+앵귤러에게 HeroListComponent가 컴포넌트라고 알려주기 위해서, 클래스에 메타데이터를 추가합니다.
+
+타입스크립트에서는, decorator를 사용해 메타데이터를 추가할 수 있습니다. 다음은 HeroListComponent에 메타데이터를 추가하는 코드입니다.
+
+```
+@Component({
+  moduleId: module.id,
+  selector:    'hero-list',
+  templateUrl: 'hero-list.component.html',
+  providers:  [ HeroService ]
+})
+export class HeroListComponent implements OnInit {
+/* . . . */
+}
+```
