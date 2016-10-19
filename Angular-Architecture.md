@@ -109,6 +109,7 @@ imports:      [ BrowserModule ],
 
 # Components
 ![](https://angular.io/resources/images/devguide/architecture/hero-component.png)
+
 컴포넌트는 뷰라고 불리는 화면의 부분들을 조작합니다. 예를들어, 다음과 같은 뷰는 컴포넌트에 의해 제어됩니다.
 - 네비게이션 링크를 포함하는 앱의 초기화면.
 - 어떤 요소들의 리스트
