@@ -226,4 +226,10 @@ export class HeroListComponent implements OnInit {
 - [hero] property binding 은 HeroListComponent의 selectedHero 값을 자식 요소인 HeroDetailComponent 의 hero 요소로 전달합니다.
 - (click) event binding 은 사용자가 hero.name 을 클릭할 때 컴포넌트의 selectHero method를 호출합니다.
 
-**Two-way data binding** 은
+**Two-way data binding** 은 ngModel이라는 단순한 표기로 프로퍼티와 이벤트 바인딩을 조합하는 중요한 네 번째 폼입니다.
+다음 코드는 HeroDetailComponent 템플릿에서 이것이 어떻게 사용되는지 보여줍니다.
+```
+<input [(ngModel)]="hero.name">
+```
+
+two-way binding에서, 인풋 박스의 데이터 요소는 property binding처럼 표시됩니다. 사용자가 값을 변경하면 다시 컴포넌트로 이동하고, event binding 처럼동작해서 최종 값으로 변경합니다. 
