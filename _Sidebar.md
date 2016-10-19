@@ -1,3 +1,4 @@
 Angular Architecture..
 
-[Module](https://github.com/designedev/angular-quickstart/wiki/Angular-Architecture#%EB%AA%A8%EB%93%88)
+[Module](https://github.com/designedev/angular-quickstart/wiki/Angular-Architecture#Modules)
+[Components](https://github.com/designedev/angular-quickstart/wiki/Angular-Architecture#Components)
