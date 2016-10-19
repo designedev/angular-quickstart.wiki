@@ -11,8 +11,7 @@ HTML템플릿을 사용하여 HTML템플릿을 작성하여 애플리케이션 �
 
 위 아키텍처 다이어그램은 Angular 응용 프로그램의 8개 주요 블록 블록을 나타냅니다.
 
-* 모듈
-***
+* Modules
 
 * 컴포넌트
 * 템플릿
@@ -107,3 +106,6 @@ imports:      [ BrowserModule ],
 이런 방식으로, 앵귤러와 자바스크립트 모듈시스템을 모두 사용할 수 있습니다.
 둘 다 import 라는 동일한 구문을 사용하기 때문에 쉽게 햇갈릴 수 있습니다. 시간과 경험이 해결해 줄 것입니다..
 [앵귤러 모듈 페이지에서 더 자세히 알아보세요](https://angular.io/docs/ts/latest/guide/ngmodule.html)
+
+
+* Components
