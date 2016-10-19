@@ -244,3 +244,6 @@ two-way binding에서, 인풋 박스의 데이터 요소는 property binding처�
 
 directive는 directive metadata가 포함된 클래스입니다. 타입스크립트에서는, @Directive 데코레이터를 클래스에 추가해서 만들 수 있습니다.
 
+컴포넌트는 , 말하자면 directive와 template의 혼합테입니다. @Component 데코레이터는 사실은 @Directive 데코레이터가 템플릿 지향적으로 확장된 것입니다.
+
+컴포넌트가 기술적으로는 디렉티브기 때문에, 블라블라
