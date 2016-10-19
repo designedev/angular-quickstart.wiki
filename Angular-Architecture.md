@@ -156,7 +156,7 @@ export class HeroListComponent implements OnInit {
 <hero-detail *ngIf="selectedHero" [hero]="selectedHero"></hero-detail>
 ```
 
-<h2>와 <p> 와 같은 전형적인 HTML요소들이 있지만, 약간의 차이점이 있습니다. *ngFor, {{hero.name}}, (click), [hero], <hero-detail>와 같은 요소들인데요. 이것들은 앵귤러의 [template syntax](https://angular.io/docs/ts/latest/guide/template-syntax.html) 입니다.
+\<h2\>와 \<p\> 와 같은 전형적인 HTML요소들이 있지만, 약간의 차이점이 있습니다. *ngFor, {{hero.name}}, (click), [hero], <hero-detail>와 같은 요소들인데요. 이것들은 앵귤러의 [template syntax](https://angular.io/docs/ts/latest/guide/template-syntax.html) 입니다.
 
 위 코드 중 맨 마지막 줄의 <hero-detail> 태그는 새로운 컴포넌트인 HeroDetailComponent를 나타내는 커스텀 엘리먼트입니다.
 
