@@ -11,3 +11,69 @@
 - 정리
 
 [실제로 동작하는 예제](https://angular.io/resources/live-examples/dependency-injection/ts/plnkr.html)를 실행해 봅시다.
+
+# 왜 DI인가?
+아래 코드를 봅시다.
+
+```
+export class Car {
+  public engine: Engine;
+  public tires: Tires;
+  public description = 'No DI';
+  constructor() {
+    this.engine = new Engine();
+    this.tires = new Tires();
+  }
+  // Method using the engine and tires
+  drive() {
+    return `${this.description} car with ` +
+      `${this.engine.cylinders} cylinders and ${this.tires.make} tires.`;
+  }
+}
+```
+
+위 코드를 보면, Car(우리의 자동차) 는 필요한 모든 것을 생성자 내부에서 생성합니다. 뭐가 문제일까요? Car 클래스는 불안정하고, 유연하지 않고, 테스트하기 힘듭니다.
+
+우리의 자동차는 엔진과 타이어가 필요하겠죠. 그것들에게 물어보는 대신, Car 생성자는 Engine, Tires 클래스로부터 그것들의 복사본을  인스턴스화합니다.
+
+Engine 클래스가 발전해서 파라미터를 필요로 하는 자체적인 생성자를 갖게 되었다면 어떨까요? Car 는 망가질 것이고, this.engine = new Engine(newParameter) 와 같은 코드를 추가로 넣기 전까지 계속 망가진 상태로 있을겁니다.
+
+우리가 처음에 Car 코드를 작성할 때에는, Engine 생성자에 대해 고려하지 않았습니다. 하지만 Engine 의 명세가 변경되면, Car 클래스도 변경되어야 하기 때문에(파라미터 추가 문제처럼) Car 클래스에 대해서도 고민을 해야 합니다.
+
+이런 것들이 Car를 불안정하게 만듭니다.
+
+만약 Car에 다른 브랜드의 타이어를 사용한다면 어떻게 될까요? 안타깝게도, 선택의 폭은 Tires 클래스가 만드는 브랜드에만 제한되게 됩니다.
+
+이런 것들이 Car 를 유연하지 못하게 만듭니다.
+
+각각의 차들은 자체적인 엔진을 갖게 됩니다. 이것은 다른 자동차의 것과 공유될 수 없습니다. 이건 자동차의 엔진이기 때문에 말이 되지만, 공유할 수 있는 다른 의존성(dependency)에 대해서도 생각해 볼 수 있습니다. 예를 들면 고객센터와 연결하는 무선 연결 같은것들 말이죠.
+
+우리의 Car는 예전에 다른 소비자들을 위해 만들어뒀던 서비스를 공유할 수 있는 유연함(융통성)이 부족합니다.
+
+
+우리가 Car에 대한 테스트를 작성할 때에도, 숨겨져 있는 의존관계에 대해 생각해야 합니다. 테스트를 위한 새로운 Engine 을 만드는 게 가능한지? Engine 은 어디에 의존관계가 있는지? 그 의존관계는 또 어디에 의존되어 있는지? 새로운 Engine 이 서버와 비동기 통신을 하는지? 테스트 코드를 만드는데 이런 것들을 생각하고 싶지는 않을겁니다.
+
+..블라블라..
+
+우리는 자동차의 숨겨진 의존성을 통제할 수 없습니다. 의존성을 통제할 수 없다면, 클래스는 테스트하기 어려워지겠죠.
+
+그럼 어떻게 하면 Car를 견고하고, 유연하며, 테스트 가능하게 만들 수 있을까요?
+
+엄청 쉽습니다. 아래와 같이 Car의 생성자를 DI 버전으로 변경합니다.
+
+```
+//AS-IS
+public engine: Engine;
+public tires: Tires;
+public description = 'No DI';
+
+constructor() {
+  this.engine = new Engine();
+  this.tires = new Tires();
+}
+
+//TO-BE
+public description = 'DI';
+
+constructor(public engine: Engine, public tires: Tires) { }
+```
