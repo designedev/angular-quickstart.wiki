@@ -101,3 +101,53 @@ let bigCylinders = 12;
 let car = new Car(new Engine2(bigCylinders), new Tires());
 ```
 -- 중요한 건 이겁니다 : Car 클래스 자체는 바뀌지 않았다는 겁니다. 우리는 곧 이 문제를 해결할 겁니다.
+
+
+Car 클래스에 대한 의존관계를 통제할 수 있기 때문에, 테스트하기도 더 쉬워졌습니다.
+테스트에 원하는 기능만을 수행할 목업을 생성자에 넘겨줄 수 있습니다.
+```
+class MockEngine extends Engine { cylinders = 8; }
+class MockTires  extends Tires  { make = 'YokoGoodStone'; }
+
+// Test car with 8 cylinders and YokoGoodStone tires.
+let car = new Car(new MockEngine(), new MockTires());
+```
+
+우리는 이제 dependency injection 이 무엇인지 배웠습니다.
+
+이것은 클래스가 의존성 요소를 직접 생성하는 대신 외부로부터 수신하도록 하는 코딩 패턴입니다.
+
+좋군요! 근데 가난한 사용자는 어떻게 할까요 ?
+Car 를 원하는 사람은 반드시 세 요소를 만들어야만 합니다:  Car, Engine, 그리고 Tires 말이죠. Car 클래스는 사용자의 지출에 문제를 야기합니다.
+우리는 이런것들을 조립하는 작업을 도와줄 무언가가 필요합니다.
+
+다음 코드처럼 거대한 클래스를 만들 수도 있습니다.
+```
+import { Engine, Tires, Car } from './car';
+// 좋지 않은 패턴!
+export class CarFactory {
+  createCar() {
+    let car = new Car(this.createEngine(), this.createTires());
+    car.description = 'Factory';
+    return car;
+  }
+  createEngine() {
+    return new Engine();
+  }
+  createTires() {
+    return new Tires();
+  }
+}
+```
+
+생성을 위한 메소드가 3개만 있으니 나쁘지 않네요. 하지만 어플리케이션이 커짐에 따라 관리도 번거로워질 것입니다. 이 공장은 상호 의존적인 팩토리 메소드로 엮인 거미줄이 되어 갑니다.
+
+의존관계가 어디에 들어갈지에 대한 정의 없이 단순히 나열할 수만 있다면 좋지 않을까요? 여기가 dependency injection 프레임워크가 동작하는 부분입니다. 프레임워크가 Injector(주입기? 앞으로 인젝터라고 부름) 라고 불리는걸 상상해 봅시다. 우리는 몇몇 클래스를 여기에 등록하고, 어떻게 그것들을 만드는지 알아낼 수 있습니다.
+
+Car 가 필요할 때, 단순히 인젝터에 요청하면 땡입니다.
+```
+let car = injector.get(Car);
+```
+
+
+
