@@ -304,4 +304,18 @@ constructor(heroService: HeroService) {
 생성자 파라미터가 HeroService 타입이라는걸 기억합시다. 그리고 HeroListComponent 클래스는 @Component 데코데이터를 갖고 있다는 것도요.
 그리고 부모 컴포넌트(HeroesComponent)가 HeroService 에 대한 provider 정보를 갖고 있다는 것도 상기합시다.
 
-생성자 파라미터 타입, @Component 데코레이터, 그리고 부모 컴포넌트의 providers 정보는 
+생성자 파라미터 타입, @Component 데코레이터, 그리고 부모 컴포넌트의 providers 정보는 앵귤러 인젝터가 새로운 HeroListComponent를 만들 때마다  HeroService 인스턴스를 주입하기 위해 결합됩니다.
+
+
+## 암시적 인젝터 생성
+
+위에서 인젝터의 아이디어를 소개했을때, 새로운 Car를 만들기 위해 그것을 어떻게 사용하는지를 보여주었습니다. 여기서는 인젝터가 어떻게 명시적으로 만들어지는지 보여줍니다.
+
+```
+  injector = ReflectiveInjector.resolveAndCreate([Car, Engine, Tires]);
+  let car = injector.get(Car);
+```
+샘플에서는 위 코드를 찾을 수 없습니다. 명시적으로 인젝터를 생성하려면 코드를 작성할 수 있겠지만, 거의 그럴 일이 없습니다.
+앵귤러는 HTML마크업을 통해 컴포넌트를 생성할 때(<hero-list></hero-list>), 혹은 router를 이용해 컴포넌트로 이동할 때에 인젝터를 생성하고 호출하는 일을 담당합니다.
+앵귤러에게 이 작업을 맏겨둔다면, 자동화된 DI의 장점을 누릴 수 있습니다.
+
