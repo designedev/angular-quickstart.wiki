@@ -267,3 +267,41 @@ NgModule은 루트 인젝터입니다. 즉 NgModule에 등록된 모든 provider
 한편, 컴포넌트에 등록된 prodiver는 오직 그 컴포넌트와 자식 요소에서만 사용이 가능합니다.
 
 APP_CONFIG 서비스는 어플리케이션 전체에서 접근이 가능하기를 원하지만, HeroService는 오직 Hero와 관련된 영역에서만 사용되어야 할 것입니다.
+
+
+## HeroListComponent를 injection에 대응하도록 변경하기.
+HeroListComponent는 인젝트된 HeroService로부터 hero들을 가져올 것입니다. dependency injection 패턴에 따라, 컴포넌트는 생성자에서 서비스를 요청해야 합니다. 조금만 바뀌면 됩니다.
+
+```
+import { Component }   from '@angular/core';
+import { Hero }        from './hero';
+import { HeroService } from './hero.service';
+@Component({
+  selector: 'hero-list',
+  template: `
+  <div *ngFor="let hero of heroes">
+    {{hero.id}} - {{hero.name}}
+  </div>
+  `
+})
+export class HeroListComponent {
+  heroes: Hero[];
+  constructor(heroService: HeroService) {
+    this.heroes = heroService.getHeroes();
+  }
+}
+```
+
+## 생성자에 집중해 봅시다.
+
+생성자에 파라미터를 추가하는게 여기서 일어나는 일의 전부가 아닙니다.
+```
+constructor(heroService: HeroService) {
+  this.heroes = heroService.getHeroes();
+}
+```
+
+생성자 파라미터가 HeroService 타입이라는걸 기억합시다. 그리고 HeroListComponent 클래스는 @Component 데코데이터를 갖고 있다는 것도요.
+그리고 부모 컴포넌트(HeroesComponent)가 HeroService 에 대한 provider 정보를 갖고 있다는 것도 상기합시다.
+
+생성자 파라미터 타입, @Component 데코레이터, 그리고 부모 컴포넌트의 providers 정보는 
