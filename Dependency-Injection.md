@@ -201,4 +201,69 @@ HeroService 가 예전의 목업 데이터와 동일한 값을 리턴하는 getH
 platformBrowserDynamic().bootstrapModule(AppModule);
 ```
 
-어플리케이션이 필요로 하는 서비스(provider라고 합니다) 를 인젝터에 등록해 주어야 합니다. provider가 뭔지에 대해서는 조금 뒤에 설명합니다.
+어플리케이션이 필요로 하는 서비스(provider라고 합니다) 를 인젝터에 등록해 주어야 합니다. provider가 무엇인지에 대해서는 조금 뒤에 설명합니다.
+
+우리는 NgModule과 함께 , 혹은 어플리케이션 컴포넌트 내에서 provider 를 등록할 수 있습니다.
+
+##NgModile 안에서 provider 등록하기
+아래에 Logger, UserService, APP_CONFIG provider를 등록할 AppModule이 있네요.
+
+```
+@NgModule({
+  imports: [
+    BrowserModule
+  ],
+  declarations: [
+    AppComponent,
+    CarComponent,
+    HeroesComponent,
+    HeroListComponent,
+    InjectorComponent,
+    TestComponent,
+    ProvidersComponent,
+    Provider1Component,
+    Provider3Component,
+    Provider4Component,
+    Provider5Component,
+    Provider6aComponent,
+    Provider6bComponent,
+    Provider7Component,
+    Provider8Component,
+    Provider9Component,
+    Provider10Component,
+  ],
+  providers: [
+    UserService,
+    { provide: APP_CONFIG, useValue: HERO_DI_CONFIG }
+  ],
+  bootstrap: [ AppComponent, ProvidersComponent ]
+})
+export class AppModule { }
+
+```
+
+## 컴포넌트 안에서 provider 등록하기
+아래에 HeroService를 등록한 HeroesComponent 코드가 있습니다.
+```
+import { Component }          from '@angular/core';
+
+import { HeroService }        from './hero.service';
+
+@Component({
+  selector: 'my-heroes',
+  providers: [HeroService],
+  template: `
+  <h2>Heroes</h2>
+  <hero-list></hero-list>
+  `
+})
+export class HeroesComponent { }
+```
+
+## 둘 중 어떤 것을 언제 써야 할까요?
+
+NgModule은 루트 인젝터입니다. 즉 NgModule에 등록된 모든 provider는 어플리케이션 전체에서 접근이 가능하다는 말이 됩니다.
+
+한편, 컴포넌트에 등록된 prodiver는 오직 그 컴포넌트와 자식 요소에서만 사용이 가능합니다.
+
+APP_CONFIG 서비스는 어플리케이션 전체에서 접근이 가능하기를 원하지만, HeroService는 오직 Hero와 관련된 영역에서만 사용되어야 할 것입니다.
