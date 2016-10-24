@@ -91,3 +91,13 @@ let cat = new Car(new Engine(), new Tires());
 
 만약 누군가가 Engine 클래스를 확장한다면, 그건 Car의 문제가 아닙니다.
 
+-- Car 의 생성자에는 문제가 있습니다. 이 클래스를 사용하는 코드에서는 아래와 같이 생성 코드를 변경해줘야만 합니다.
+```
+class Engine2 {
+  constructor(public cylinders: number) { }
+}
+// Super car with 12 cylinders and Flintstone tires.
+let bigCylinders = 12;
+let car = new Car(new Engine2(bigCylinders), new Tires());
+```
+-- 중요한 건 이겁니다 : Car 클래스 자체는 바뀌지 않았다는 겁니다. 우리는 곧 이 문제를 해결할 겁니다.
