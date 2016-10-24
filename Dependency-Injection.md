@@ -187,3 +187,18 @@ export class HeroService {
 HeroService 가 예전의 목업 데이터와 동일한 값을 리턴하는 getHeroes 메소드를 노출하고 있습니다. 사용자는 이것에 대해 알 필요가 없습니다.
 
 -- 서비스 클래스에 @Injectable() 데코레이터가 사용된 것을 확인할 수 있습니다. [여기](https://angular.io/docs/ts/latest/guide/dependency-injection.html#!#injectable)에서 좀 더 자세히 이야기합니다.
+
+-- 실제 서비스에서 이걸 사용하지는 않습니다. 만약 실제 서버에서 데이터를 가져온다면, API는 비동기화될 것이고, Promise를 리턴할 것입니다. 컴포넌트들이 서비스를 사용하기 위해 코드를 재작성해야 할 것입니다. 보통은 중요한 내용이지만, 여기에서는 고려하지 않습니다.
+
+
+서비스는 앵귤러에서 단지 클래스일 뿐입니다. 앵귤러 인젝터에 등록하기 전까지는 그냥 클래스로 남아있습니다.
+
+
+##인젝터 설정하기
+앵귤러 인젝터를 따로 만들지는 않습니다. 앵귤러는 부트스트래핑 과정에서 application-wide-injector를 만들어 줍니다. 아래 코드에서요.
+
+```
+platformBrowserDynamic().bootstrapModule(AppModule);
+```
+
+어플리케이션이 필요로 하는 서비스(provider라고 합니다) 를 인젝터에 등록해 주어야 합니다. provider가 뭔지에 대해서는 조금 뒤에 설명합니다.
