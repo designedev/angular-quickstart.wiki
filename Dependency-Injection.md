@@ -163,4 +163,27 @@ let car = injector.get(Car);
 
 좋은 이야기군요. 우리가 컴포넌트를 만들때 어떻게 동작할까요? 
 
+튜토리얼에서 사용했던 HeroesComponent를 간단히 수정한 버전으로 시작해 봅시다.(코드는 원본 페이지에서 보시면 됩니다.[요기](https://angular.io/docs/ts/latest/guide/dependency-injection.html)
 
+HeroesComponent 는 이 요소들의 루트 컴포넌트입니다. 이것은 해당 영역 내의 모든 자식 컴포넌트를 관장합니다. 여기에서는 Hero의 목록을 보여주는HeroListComponent라는 하나의 자식 컴포넌트만 존재합니다.
+
+HeroListComponent는 다른 파일에서 정의된 메모리 컬렉션인 HEROES 에서 hero들의 정보를 얻습니다. 이런 것은 개발 초기단계에는 충분할 수 있지만, 이상과는 거리가 멉니다. 곧 우리는 이 데이터들을 외부 서버에서 얻어오게 될 것이고, heroes의 구현을 수정하고 HEROES 목업 데이터를 사용하는 코드를 전부 수정해야 할 것입니다..
+
+
+데이터를 어떻게 가져오는지를 감추는 서비스를 만들어 봅시다.
+
+-- 서비스는 별도의 고민거리이므로,서비스 코드는 자체적인 파일에 작성하는 것을 권장합니다(?)
+
+```
+import { Injectable } from '@angular/core';
+import { HEROES }     from './mock-heroes';
+@Injectable()
+export class HeroService {
+  getHeroes() { return HEROES;  }
+}
+```
+
+
+HeroService 가 예전의 목업 데이터와 동일한 값을 리턴하는 getHeroes 메소드를 노출하고 있습니다. 사용자는 이것에 대해 알 필요가 없습니다.
+
+-- 서비스 클래스에 @Injectable() 데코레이터가 사용된 것을 확인할 수 있습니다. [여기](https://angular.io/docs/ts/latest/guide/dependency-injection.html#!#injectable)에서 좀 더 자세히 이야기합니다.
