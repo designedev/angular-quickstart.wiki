@@ -1,2 +1,2 @@
 template syntax
-ghierachical injection
+Hierarchical injection
