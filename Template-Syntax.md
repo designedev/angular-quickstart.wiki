@@ -17,9 +17,9 @@
 * Built-in directives
 * NgClass
 * NgStyle
-    NgIf
-    NgSwitch
-    NgFor
+- NgIf
+- NgSwitch
+- NgFor
 * * and <template>
 * Template reference variables
 * Input and output properties
