@@ -67,8 +67,22 @@
 ### a new mental model.
 - 커스텀 마크업을 통해 HTML문법을 확장할 수 있는데, 이걸 HTML플러스라고 부른다. 이름은 HTML plus 지만 기존에 쓰던 HTML과는 확연히 다른 부분이 있다. 새로운 개념적 모델이 필요하다.
 - 보통은 HTML문법에 따라 코드를 작성하고, 엘리먼트를 수정하는 식으로 마크업을 구성해 나간다.
-- 근데 이제 압축된 HTML엘리먼트를 만들어서 마치 네이티브 HTML 인 것처럼 보이게 만드는 법을 배우게 될것임.
+- 근데 이제 압축된 HTML엘리먼트를 만들어서 마치 네이티브 HTML 인 것처럼 보이게 만드는 법을 배우게 될것임. 아래와 같다.
 ```
 <hero-detail></hero-detail>
 ```
-이런거다.
+
+- 아래의 코드를 보자.
+```
+<button [disabled]="isUnchanged">Save</button>
+```
+- 그냥 딱 보면 isUnchanged의 값에 따라 버튼의 disabled attribute값을 바꿔주는거구나 하고 생각하지만, 사실 그게 아니다.
+- 데이터 바인딩을 통한 작업은 attribute 를 조작하는 과정이 아니라, DOM element, component, directive의 property 를 조작하는 작업이다.
+- HTML attribute 와 DOM property의 차이를 이해하는 것은 앵귤러 바인딩을 이해하기 위해 필수적이다.
+- 중요한 건 다음과 같다. "attribute는 DOM property를 초기화하고 끝이다. property값은 바꿀 수 있지만, attribute값은 그럴 수 없다.
+- 예를 들면 다음과 같다. <input type="text" value="bob">이라는 코드는 value property가 bob으로 초기화된 DOM 노드를 생성한다.
+사용자가 이 인풋 박스의 값을 sally로 바꾼다고 치자. value property는 sally로 바뀌지만, attribute는 bob 인 상태 그대로 있다. input.getAttribute('value') 해 보면 안다.
+- HTML attribute value는 초기 값을 명시하고, DOM property value는 현재 값을 나타낸다.
+- disabled attribute는 좀 특이한데, 버튼 요소의 disabled property는 처음에는 false인 상태다. 만약 disabled attribute를 추가하면, 버튼은 disabled property를 true로 바꾸고 disabled 상태가 된다.
+- disabled는 이 값이 있느냐 없느냐에 따라 상태가 바뀐다. disabled의 값은 중요하지 않다. 이때문에 disabled="false"라는 코드를 적어도 disabled 상태가 풀리지 않는 것이다.
+
