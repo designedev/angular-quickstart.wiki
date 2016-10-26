@@ -119,3 +119,58 @@ export class HighlightDirective {
   }
 }
 ```
+
+## Pass values into the directive using data binding
+위 코드에서, 색깔 명은 하드코딩되어 있다. 이건 유연하지 못하다. 더 좋은 방법은 외부에서 색깔을 바인딩해서 사용하는 방법인데, 대략 아래와 같다.
+```
+<p [myHighlight]="color">Highlight me!</p>
+```
+
+이걸 적용한 코드는 아래와 같다.
+```
+export class HighlightDirective {
+  private _defaultColor = 'red';
+
+  constructor(private el: ElementRef, private renderer: Renderer) { }
+
+  @Input('myHighlight') highlightColor: string;
+
+  @HostListener('mouseenter') onMouseEnter() {
+    this.highlight(this.highlightColor || this._defaultColor);
+  }
+  @HostListener('mouseleave') onMouseLeave() {
+    this.highlight(null);
+  }
+
+  private highlight(color: string) {
+    this.renderer.setElementStyle(this.el.nativeElement, 'backgroundColor', color);
+  }
+}
+```
+
+아래 코드처럼, 바인드되는 어트리뷰트 이름과 실제 사용할 프로퍼티 이름을 다르게 지정할 수도 있다(alias)
+```
+@Input('myHighlight') highlightColor: string;
+```
+그런데 이렇게 하면 실제 얻어오는 이름과 쓰기 위한 이름이 분리되기 때문에, 다음과 같이 동일한 이름으로 사용할 수도 있다.
+```
+@Input() myhighlight: string;
+```
+
+이제, color 값을 바꿔주기 위해 아래와 같이 코드를 작성한다.
+```
+<h1>My First Attribute Directive</h1>
+<h4>Pick a highlight color</h4>
+<div>
+  <input type="radio" name="colors" (click)="color='lightgreen'">Green
+  <input type="radio" name="colors" (click)="color='yellow'">Yellow
+  <input type="radio" name="colors" (click)="color='cyan'">Cyan
+</div>
+<p [myHighlight]="color">Highlight me!</p>
+```
+그럼 아래와 같이 동작함.
+
+![](https://angular.io/resources/images/devguide/attribute-directives/highlight-directive-v2-anim.gif)
+
+**color property는 정의한 적이 없는데 어떻게 생긴걸까?**
+AppComponent 런타임 시점에 앵귤러가 동적으로 생성해준다. 편하지만 암묵적 기능이라 혼란스러울 수 있는데, 이를 피하기 위해 명시적으로 선언해 주는 것도 좋다.
