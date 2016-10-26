@@ -176,3 +176,59 @@ export class HighlightDirective {
 
 **color property는 정의한 적이 없는데 어떻게 생긴걸까?**
 AppComponent 런타임 시점에 앵귤러가 동적으로 생성해준다. 편하지만 암묵적 기능이라 혼란스러울 수 있는데, 이를 피하기 위해 명시적으로 선언해 주는 것도 좋다.
+
+## Bind to a second property
+
+지금까지의 코드는 변경 가능한 하나의 프로퍼티만 갖고 있었다. 실제 코드에서는 더 많이 필요할 때가 있다.
+
+기본 색상을 변경할 수 있도록 수정해 보자.
+
+먼저, 두 번째 input 프로퍼티를 만든다.
+
+```
+@Input() set defaultColor(colorName: string){
+  this._defaultColor = colorName || this._defaultColor;
+}
+```
+defaultColor 프로퍼티는 하드코딩된 _defaultColor 를 오버라이드하는 기능을 갖는다. 따라서 getter는 필요가 없다.
+이미 사용하고 있는 방식처럼, 동일하게 바인딩할 수 있다.
+
+컴포넌트도 디렉티브라는 것을 명심하자. 아래와 같이 문자열화 한 값들을 사용해 원하는 만큼 컴포넌트 프로퍼티 바인딩을 사용할 수 있다.
+```
+// 이 코드처럼 사용할 수 있다. <my-component [a]="'a'" [b]="'b'" [c]="'c'"><my-component>
+// 그래서 원래 코드는 아래처럼 사용할 수 있다.
+<p [myHighlight]="color" [defaultColor]="'violet'">
+  Highlight me too!
+</p>
+```
+
+![](https://angular.io/resources/images/devguide/attribute-directives/highlight-directive-final-anim.gif)
+
+지금까지
+
+- HTML 엘리먼트로 하여금 특정한 동작을 하게 하는 간단한 attribute directive를 만들었다.
+- 그걸 템플릿 안에서 사용했다.
+- 특정 이벤트에 반응해 동작을 변경하는 기능을 만들었다.
+- 값을 attribute directive에 전달하기 위해 바인딩을 사용해 보았다.
+
+# 부록: input properties
+
+위 코드에서, highlightColor 는 HighlightDirective 의 input property이다.
+
+예전에도 프로퍼티 바인딩을 보았을테지만 그 때는 declare 하지 않았을 것이다. 근데 지금은 왜 하는걸까?
+
+앵귤러는 바인딩 소스와 타겟 사이에 작지만 분명한 차이를 만들어 놓았다.
+
+예전의 바인딩에서, 디렉티브나 컴포넌트 프로퍼티는 바인딩 **소스** 였다.  즉 표현식의 등호 오른쪽에 위치한다.
+
+대괄호로 묶이거나, 등호 왼쪽에 위치하는 프로퍼티는 **타겟** 이 된다.
+
+- [myHighlight]="color" 에서 color는 바인딩 **소스** 다. 이건 declaration 이 필요 없다.
+- [myHighlight]="color" 에서 myHighlight 는 바인딩 **타겟** 이다. 이건 반드시 input property로 declaration 이 필요하다.
+
+앵귤러가 타겟 프로퍼티를 다르게 다루는데는 이유가 있다. 타겟 위치에 있는 컴포넌트나 디렉티브는 보호되어야 할 필요가 있기 때문이다.
+
+HighlightDirective 가 유명한 오픈소스에 포함되어서 대박이 났다고 가정해 보자.
+몇몇 - 거의 없겠지만 - 사람들은 디렉티브의 모든 프로퍼티를 바인딩하려고 할 것이다(당신이 한두개의 프로퍼티만 타겟으로 정한 것과 관계없이)
+이것은 디렉티브를 예상했던 것과 완전히 다르게 망가뜨릴 것이고, 유지보수하기 싫어질 것이다.
+input declaration 은 이 디렉티브를 사용하는 사람들이 공개된 API의 프로퍼티에만 바인딩할 수 있게 해 줄 것이다.
