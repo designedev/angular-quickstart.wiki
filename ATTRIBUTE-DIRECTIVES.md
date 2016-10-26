@@ -120,6 +120,8 @@ export class HighlightDirective {
 }
 ```
 
+![](https://angular.io/resources/images/devguide/attribute-directives/highlight-directive-anim.gif)
+
 ## Pass values into the directive using data binding
 위 코드에서, 색깔 명은 하드코딩되어 있다. 이건 유연하지 못하다. 더 좋은 방법은 외부에서 색깔을 바인딩해서 사용하는 방법인데, 대략 아래와 같다.
 ```
