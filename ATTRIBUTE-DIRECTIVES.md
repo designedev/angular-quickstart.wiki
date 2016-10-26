@@ -1,6 +1,121 @@
 # Attribute Directive
 
-* attribute directive는 DOM element 의 형태나 동작을 변경한다.
+attribute directive는 DOM element 의 형태나 동작을 변경한다.
 
 ## Directive Overview
-***
+
+앵귤러에는 3가지 종류의 directive가 존재하는데,
+
+1. Components - 템플릿을 가지는 directive
+2. Structural directives - DOM element를 추가/삭제하여 DOM 레이아웃을 변경하는 directive
+3. **Attribute directives - element의 형태나 동작을 수정하는 directive <- 우리가 볼거**
+
+Component 는 셋 중에 가장 흔한 directive다. 퀵스타트에서 이미 본 적이 있다. [링크](https://angular.io/docs/ts/latest/quickstart.html#!#root-component)
+
+Structural Directive 는 view의 구조를 바꾼다. Template Syntax에서 NgFor와 NgIf를 봤었다.
+
+Attribute Directive는 element 의 attribute처럼 쓰인다. 예를 들면, Template Syntax 페이지에서 볼 수 있는 내장형 directive인 NgStyle은 동시에 몇 가지 element style 을 변경할 수 있다.
+
+## Build a simple attribute directive
+Attribute directive는 selector 를 포함하는 @Directive annotation을 가지는 클래스를 필요로 한다.
+
+controller class에는 필요한 directive 동작을 구현한다.
+
+**다 한글로 쓰겠음**
+
+이 부분에서는, 사용자가 엘리먼트에 hover 상태(마우스를 올려둔 상태) 에서 백그라운드 컬러가 변하는 디렉티브를 만들어 본다.
+
+**엄밀히 말하면 백그라운드 컬러만 변경하는데는 디렉티브가 필요하지 않다. 스타일 바인딩은 아래와 같이 스타일을 지정할 수 있다.**
+```
+<p [style.background]="'lime'">I am green with envy!</p>
+```
+요렇게. 간단한 예로, 이 코드는 어트리뷰트 디렉티브가 어떻게 동작하는지를 보여줄 것이다.
+
+## Write the directive code
+코드를 보자.
+```
+import { Directive, ElementRef, Input, Renderer } from '@angular/core';
+@Directive({ selector: '[myHighlight]' })
+export class HighlightDirective {
+    constructor(el: ElementRef, renderer: Renderer) {
+       renderer.setElementStyle(el.nativeElement, 'backgroundColor', 'yellow');
+    }
+}
+```
+중요한 부분이 몇 가지 있다.
+
+1. Directive는 @Directive 데코레이터의 기능을 제공한다.
+2. ElementRef 는 디렉티브의 생성자에 인젝트되어 코드로 하여금 DOM 엘리먼트에 접근할 수 있게 해 준다.
+3. Input 은 binding expression 에서 directive로 데이터가 이동할 수 있게 해 준다.
+4. Render 는 코드가 DOM 엘리먼트의 스타일을 변경할 수 있도록 해 준다.
+
+다음으로, @Directive 데코레이터는 configuration object 안에 있는 directive metadata를 argument 처럼 포함한다.
+
+@Directive 는 템플릿 내의 directive와 연결되어 있는 HTML을 인식하기 위한 CSS selector를 필요로 한다. 이 CSS selector는 [] 안에 들어 있는데, 여기에서는 [myHighlight] 다. 앵귤러는 템플릿 내의 모든 myHighlight라는 attribute이름을 가진 엘리먼트에 대해 작동할 것이다.
+
+- 왜 highlight가 아니고 myHighlight냐?
+    - prefix 를 붙여주는 것이 표준 HTML 어트리뷰트와 충돌을 일으킬 우려가 적고, 써드파티 디렉티브와도 문제를 일으킬 확률이 낮기 떄문이다.
+    - 다만 ng로 시작하는 prefix는 앵귤러와 충돌을 일으킬 수 있으니 쓰지 말자. 여기서는 my를 썼다.이렇게 하면 자신이 만든 directive라고 구별하기도 쉬워진다.
+
+## Apply the attribute directive
+새로운 HighlightDirevtive 를 사용하기 위해, p 태그를 가지는 엘리먼트에 이 디렉티브를 적용해 보자.
+app.module.ts 에 생성된 디렉티브를 import하고, 적당한 템플릿에 코드를 추가하자.
+그럼 적용이 된다.
+
+## Respond to user-initiated events
+먼저 만든 코드는 엘리먼트 색상을 바꾸는 간단한 코드였다. 이번에 할 것은 사용자가 hover 이벤트를 발생시킬 때 색깔을 바꿀 것이다.
+필요한 건 두 가지인데,
+1. 사용자가 해당 엘리먼트에서 hover이벤트를 발생시키는지 알아내는 것
+2. 위 이벤트를 탐지했을 때 색깔을 바꾸고, 이벤트가 사라졌을 때 다시 되돌리는 것
+- 이 작업을 하기 위해, @HostListener 데코레이터를 메소드에 적용해서 해당 이벤트가 발생할 때 메소드를 실행시킬 수 있다.
+```
+@HostListener('mouseenter') onMouseEnter() {
+/* . . . */
+}
+
+@HostListener('mouseleave') onMouseLeave() {
+/* . . . */
+}
+```
+@HostListener 데코레이터는 어트리뷰트 디렉티브를 호스팅(?) 할 수 있는 DOM 엘리먼트(여기에서는 <p>)를 가리킨다.
+호스트 DOM 엘리먼트를 직접 조작해서 이벤트 리스너를 추가할 수도 있지만, 이와 같은 방식에는 세 가지 문제점이 따른다.
+1. 리스너를 정확하게 사용해야 한다.
+2. 메모리 릭을 방지하기 위해, 디렉티브가 사라질 때 반드시 이벤트도 분리(detach) 되어야 한다.
+3. DOM API와 직접 통신하는 것은 최적의 방법이 아니다.
+
+이제 위의 코드를 채워넣어 보자.
+```
+  @HostListener('mouseenter') onMouseEnter() {
+    this.highlight('yellow');
+  }
+
+  @HostListener('mouseleave') onMouseLeave() {
+    this.highlight(null);
+  }
+
+  private highlight(color: string) {
+    this.renderer.setElementStyle(this.el.nativeElement, 'backgroundColor', color);
+  }
+```
+
+private 지역변수인 el을 통해 색상을 변경하는 헬퍼 메소드에 기능을 위임한다는 것을 알 수 있다. 그 다음에는, 생성자를 수정하여 이 변수에 접근할 수 있도록 한다.
+
+변경된 전체 코드는 다음과 같다.
+```
+import { Directive, ElementRef, HostListener, Input, Renderer } from '@angular/core';
+@Directive({
+  selector: '[myHighlight]'
+})
+export class HighlightDirective {
+  constructor(private el: ElementRef, private renderer: Renderer) { }
+  @HostListener('mouseenter') onMouseEnter() {
+    this.highlight('yellow');
+  }
+  @HostListener('mouseleave') onMouseLeave() {
+    this.highlight(null);
+  }
+  private highlight(color: string) {
+    this.renderer.setElementStyle(this.el.nativeElement, 'backgroundColor', color);
+  }
+}
+```
