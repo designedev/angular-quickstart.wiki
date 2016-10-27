@@ -32,3 +32,11 @@
 
 컴포넌트 C에서 Car를 만든다면, Car는 C인젝터에서, Engine은 B인젝터, 그리고 Tire는 인젝터 A에서 만들어지게 된다.
 
+
+제일 위에서 봤었던 HeroesListComponent 구조에서, 만약 HeroesEditCard가 존재하고, 여기에는 최초의 Hero 상태를 저장하는 RestoreService 가 있다고 가정하자.
+
+이 RestoreService가 만약 루트 모듈에 프로바이더로 정의되어 있다면 어떤 일이 일어날까?
+
+단일 모듈에서의 인젝션은 싱글톤으로 이루어지기 때문에, 복수의 HeroesEditCard가 호출된 상태라면 RestoreService는 공유될 것이고, Hero를 초기 상태로 되돌리려고 할 때 어떤 Hero가 나올지 장담할 수 없게 된다.
+
+이런 경우에 HeroesEditCard의 프로바이더로 RestoreService를 정의하게 되면, 각각의 HeroesEditCard에 대해 개별적인 RestoreService를 생성하게 되어 올바르게 동작한다.
