@@ -182,5 +182,65 @@ export class ContactModule { }
 AppModule에서 contact와 연관된 import들을 복사해 왔고, @NgModule의 메타데이터 중 연관된 부분들을 붙여 넣었다.
 FormsModue도 import했는데, 왜냐면 이 컴포넌트가 필요로 하기 때문이다.
 
->모듈들은 다른 모듈에서 declared 된 컴포넌트, 디렉티브, 파이프에 대한 접근권한을 상속받지 않는다. 즉, AppModule의 import는 ContactModule과 관계 없고 그 반대도 마찬가지다. ContactComponent가 [(ngModel)] 로 바인딩될 수 있기 때문에, ContactModule도 반드시 FormsModule을 import해야 한다(FormsModle 안에 ngModel이 들어 이으니까)
+>모듈들은 다른 모듈에서 declared 된 컴포넌트, 디렉티브, 파이프에 대한 접근권한을 상속받지 않는다. 
+>즉, AppModule의 import는 ContactModule과 관계 없고 그 반대도 마찬가지다. 
+>ContactComponent가 [(ngModel)] 로 바인딩될 수 있기 때문에, ContactModule도 반드시 FormsModule을 import해야 한다
+>(FormsModle 안에 ngModel이 들어 있으니까)
 
+이제 AppModule로 돌아와 contact feature 구성요소를 지워야 한다.
+root level에 필요한 것들만 남기고 나머지는 다 제거하자.
+다음에는 어플리케이션이 ContactComponent 를 표시할 수 있도록 하기 위해 ContactModule를 import하자.
+
+아래 두 코드는 변경전/후를 비교해 보여준다.
+```
+// app.module.ts (v2)
+import { NgModule }           from '@angular/core';
+import { BrowserModule }      from '@angular/platform-browser';
+/* App Root */
+import
+       { AppComponent }       from './app.component';
+import { HighlightDirective } from './highlight.directive';
+import { TitleComponent }     from './title.component';
+import { UserService }        from './user.service';
+/* Contact Imports */
+import
+       { ContactModule }      from './contact/contact.module';
+@NgModule({
+  imports:      [ BrowserModule, ContactModule ],
+  declarations: [ AppComponent, HighlightDirective, TitleComponent ],
+  providers:    [ UserService ],
+  bootstrap:    [ AppComponent ],
+})
+export class AppModule { }
+```
+
+```
+// app.module.ts (v1)
+import { NgModule }           from '@angular/core';
+import { BrowserModule }      from '@angular/platform-browser';
+/* App Root */
+import
+       { AppComponent }       from './app.component';
+import { HighlightDirective } from './highlight.directive';
+import { TitleComponent }     from './title.component';
+import { UserService }        from './user.service';
+/* Contact Imports */
+import
+       { ContactComponent }   from './contact/contact.component';
+import { ContactService }     from './contact/contact.service';
+import { AwesomePipe }        from './contact/awesome.pipe';
+import {
+  HighlightDirective as ContactHighlightDirective
+} from './contact/highlight.directive';
+import { FormsModule }        from '@angular/forms';
+@NgModule({
+  imports: [ BrowserModule,  FormsModule ],
+  declarations: [
+    AppComponent, HighlightDirective, TitleComponent,
+    AwesomePipe, ContactComponent, ContactHighlightDirective
+  ],
+  providers: [ ContactService, UserService ],
+  bootstrap: [ AppComponent ]
+})
+export class AppModule { }
+```
