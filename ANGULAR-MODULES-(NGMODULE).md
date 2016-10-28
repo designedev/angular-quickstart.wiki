@@ -280,7 +280,7 @@ export class AppRoutingModule {}
 
 위 코드에서, loadChildren 다음의 경로에 존재하는 모듈은 lazy-load 된다(경로는 문자열, #뒤의 문자는 모듈의 클래스 이름이다.
 
-##RouterModule.forRoot
+## RouterModule.forRoot
 
 해당 모듈에 대한 라우팅 정보를 제공하는 클래스 메소드.
 
@@ -293,6 +293,48 @@ export class AppRoutingModule {}
 ```
 리턴되는 AppRoutingModule 은 RouterModule 디렉티브와 Router를 만드는 Depedency Injection 프로바이더들을 포함한다.
 
-> AppRoutingModule은 어플리케이션의 루트 모듈을 위해서만 만들어진다.
+>AppRoutingModule은 어플리케이션의 루트 모듈을 위해서만 만들어진다.
+>RouteModule.forRoot 를 feature module에서 쓰면 안 된다.
 
-> RouteModule.forRoot 를 feature module에서 쓰면 안 된다.
+## Routing to a feature module
+featureModule 은 새로운 라우팅 모듈을 가지는데, 코드는 아래와 같다.
+```
+@NgModule({
+  imports: [RouterModule.forChild([
+    { path: 'contact', component: ContactComponent }
+  ])],
+  exports: [RouterModule]
+})
+export class ContactRoutingModule {}
+```
+
+forRoot 가 아닌 forChild 를 사용했다. 이것은 추가적인 라우팅만 담당하고, feature module을 위해서만 만들어진다.
+
+> feature routing module 에서는 항상 RouterModule.forChild를 호출하자.
+
+forRoot 와 forChild 는 root 혹은 feature module 에 다른 import 대상을 제공하기 위한 관습적인 이름이다.
+앵귤러는 이것을 알아채지 못하지만, 개발자는 알아챌 수 있다.
+
+위 과정을 거치면서 변한 ContactModule의 코드를 보면,
+
+```
+//contact.module.v3
+@NgModule({
+  imports:      [ CommonModule, FormsModule, ContactRoutingModule ],
+  declarations: [ ContactComponent, HighlightDirective, AwesomePipe ],
+  providers:    [ ContactService ]
+})
+export class ContactModule { }
+```
+
+```
+//contact.module.v2
+@NgModule({
+  imports:      [ CommonModule, FormsModule ],
+  declarations: [ ContactComponent, HighlightDirective, AwesomePipe ],
+  exports:      [ ContactComponent ],
+  providers:    [ ContactService ]
+})
+export class ContactModule { }
+```
+
