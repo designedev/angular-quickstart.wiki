@@ -154,7 +154,7 @@ feature module은 root module 또는  feature module 이 선택한 컴포넌트,
 
 기존 요소를 feature module로 만드는 과정은 아래와 같이 쉽게 할 수 있다.(위의 ContactModule을 예로)
 
-1. app/contact 디렉토리에 ContactModule을 생성한다ㅏ.
+1. app/contact 디렉토리에 ContactModule을 생성한다.
 2. contact 관련 코드들을 AppModule에서 ContactModule로 옮긴다.
 3. import된 BrowserModule을 CommonModule로 변경한다.
 4. ContactModule 을 AppModule에 import시킨다.
@@ -313,9 +313,10 @@ forRoot 가 아닌 forChild 를 사용했다. 이것은 추가적인 라우팅�
 > feature routing module 에서는 항상 RouterModule.forChild를 호출하자.
 
 forRoot 와 forChild 는 root 혹은 feature module 에 다른 import 대상을 제공하기 위한 관습적인 이름이다.
+
 앵귤러는 이것을 알아채지 못하지만, 개발자는 알아챌 수 있다.
 
-위 과정을 거치면서 변한 ContactModule의 코드를 보면,
+위 과정을 거치면서 변한 ContactModule의 코드는 두 개의 중요한 변화가 있는데,
 
 ```
 //contact.module.v3
@@ -337,4 +338,11 @@ export class ContactModule { }
 })
 export class ContactModule { }
 ```
+
+1. ContactRoutingModule을 contact-routing.module.ts 에서 import했다.
+2. ContactComponent를 export하지 않는다.
+
+이제 ContactComponent로 이동하기 위해 public으로 선언할 필요가 없다. selector도 필요없다. 템플릿 역시 ContactComponent를 참조하지 않는다. 즉 AppComponent 템플릿으로부터 분리되었다.
+
+
 
