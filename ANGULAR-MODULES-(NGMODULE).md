@@ -258,3 +258,41 @@ export class AppModule { }
 
 
 ## Lazy loading modules with the Router
+
+RouteModule 을 이용한 라우팅 앱에서, 특정 컴포넌트를 lazy-loading 처리할 수 있다(기본적으로 앱을 시작할 때 라우팅 목록에 있는 컴포넌트들은 전부 마운트된다)
+
+```
+import { NgModule }             from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'contact', pathMatch: 'full'},
+  { path: 'crisis', loadChildren: 'app/crisis/crisis.module#CrisisModule' },
+  { path: 'heroes', loadChildren: 'app/hero/hero.module#HeroModule' }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}
+```
+
+위 코드에서, loadChildren 다음의 경로에 존재하는 모듈은 lazy-load 된다(경로는 문자열, #뒤의 문자는 모듈의 클래스 이름이다.
+
+##RouterModule.forRoot
+
+해당 모듈에 대한 라우팅 정보를 제공하는 클래스 메소드.
+
+```
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}
+```
+리턴되는 AppRoutingModule 은 RouterModule 디렉티브와 Router를 만드는 Depedency Injection 프로바이더들을 포함한다.
+
+> AppRoutingModule은 어플리케이션의 루트 모듈을 위해서만 만들어진다.
+
+> RouteModule.forRoot 를 feature module에서 쓰면 안 된다.
