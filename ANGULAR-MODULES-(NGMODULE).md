@@ -244,3 +244,17 @@ import { FormsModule }        from '@angular/forms';
 })
 export class AppModule { }
 ```
+
+수정된 AppModule 에는 많은 변경사항이 있다.
+
+- Contact 영역이 커지더라도 AppModule이 변경되지 않는다.
+- 새로운 모듈이 추가될 때에만 코드가 변경된다.
+- 아래의 항목들이 더 간단해진다.
+    - 훨씬 적은 import 구문
+    - FormsModule을 import하지 않음
+    - content에 한정된 declaration을 사용하지 않음
+    - ContctService 프로바이더를 사용하지 않음
+    - HighlightDirective 충돌이 일어나지 않음( 더 이상 같은 DOM에 대해 두 디렉티브가 경합하지 않는다 )
+
+
+## Lazy loading modules with the Router
