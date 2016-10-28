@@ -137,4 +137,50 @@ JIT, AOT 두 방식 모두 동일한 AppModule에서 AppModuleNgFactory 클래�
 feature module 을 사용하여 이런 문제를 완화시킬 수 있다.
 
 ### Feature Module
-요기까지
+
+Feature Module 은 root module 과 거의 흡사한 클래스다. (@NgModule로 감싸져있고, 메타데이터도 동일함)
+실행 컨텍스트를 공유하고, 동일한 디펜던시 인젝터를 공유한다. 즉, 하나의 모듈에 등록된 서비스는 다른 곳에서도 사용할 수 있다.
+
+기술적인 큰 차이점은 두 가지다.
+
+1. root module은 앱을 시작하기 위해 실행시킨다. feature module은 앱을 확장시키기 위해 import 한다.
+2. feature module은 자신의 구현을 다른 모듈로부터 숨기거나 노출할 수 있다.
+
+feature module 은 어플리케이션 비즈니스 도메인, 워크플로우. facility(forms,http,routing, 관련된 유틸리티 컬렉션 등 기능적으로 분류된 셋을 제공한다.
+
+root module은 그 안에서 모든 것을 할 수 있는 반면, feature module은 어플리케이션을 관심사와 용도에 따라 분리할 수 있게 도와준다.
+
+feature module은 root module 또는  feature module 이 선택한 컴포넌트, 디렉티브, 파이프들과 협업할 수 있다.
+
+기존 요소를 feature module로 만드는 과정은 아래와 같이 쉽게 할 수 있다.(위의 ContactModule을 예로)
+
+1. app/contact 디렉토리에 ContactModule을 생성한다ㅏ.
+2. contact 관련 코드들을 AppModule에서 ContactModule로 옮긴다.
+3. import된 BrowserModule을 CommonModule로 변경한다.
+4. ContactModule 을 AppModule에 import시킨다.
+
+변경된 것은 AppModule밖에 없고, 파일이 하나 생겼다. 새로 생성된 코드를 보자.
+
+```
+import { NgModule }           from '@angular/core';
+import { CommonModule }       from '@angular/common';
+import { FormsModule }        from '@angular/forms';
+import { AwesomePipe }        from './awesome.pipe';
+import
+       { ContactComponent }   from './contact.component';
+import { ContactService }     from './contact.service';
+import { HighlightDirective } from './highlight.directive';
+@NgModule({
+  imports:      [ CommonModule, FormsModule ],
+  declarations: [ ContactComponent, HighlightDirective, AwesomePipe ],
+  exports:      [ ContactComponent ],
+  providers:    [ ContactService ]
+})
+export class ContactModule { }
+```
+
+AppModule에서 contact와 연관된 import들을 복사해 왔고, @NgModule의 메타데이터 중 연관된 부분들을 붙여 넣었다.
+FormsModue도 import했는데, 왜냐면 이 컴포넌트가 필요로 하기 때문이다.
+
+>모듈들은 다른 모듈에서 declared 된 컴포넌트, 디렉티브, 파이프에 대한 접근권한을 상속받지 않는다. 즉, AppModule의 import는 ContactModule과 관계 없고 그 반대도 마찬가지다. ContactComponent가 [(ngModel)] 로 바인딩될 수 있기 때문에, ContactModule도 반드시 FormsModule을 import해야 한다(FormsModle 안에 ngModel이 들어 이으니까)
+
