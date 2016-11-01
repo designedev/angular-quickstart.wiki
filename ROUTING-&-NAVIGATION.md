@@ -88,3 +88,26 @@ ngOnInit() {
 특정 파라미터를 받은 디테일 페이지(?) 로 갔다가 이전 페이지로 갔다가 다시 돌아올 경우, 컴포넌트를 재사용할 수 있어야 좋은데 매번 다시 만드니까 비효율적이라서 재사용하면 좋은데
 
 이 때 snapshot을 쓰면 그게 됨
+
+```
+ngOnInit() {
+  // (+) converts string 'id' to a number
+  let id = +this.route.snapshot.params['id'];
+  this.service.getHero(id).then(hero => this.hero = hero);
+}
+```
+
+또, 만약 back 버튼 등으로 목록 페이지로 이동한 상태에서 최근에 접근한 리스트를 표시하고 싶다거나 할 때에
+```
+gotoHeroes() {
+  let heroId = this.hero ? this.hero.id : null;
+  // Pass along the hero id if available
+  // so that the HeroList component can select that hero.
+  this.router.navigate(['/heroes', { id: heroId, foo: 'foo' }]);
+}
+```
+위와 같이 파라미터값을 넘기는 것이 가능함. 이렇게 넘어간 값을 주소 표시줄에 아래와 같이 노출되는데
+**localhost:3000/heroes;id=15;foo=foo**
+이것은 Matrix URL Notation 으로 생소해 보이고 표준은 아니지만, 많이 쓰인다.(Router 도 이걸 사용)
+
+##
